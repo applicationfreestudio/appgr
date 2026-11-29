@@ -242,7 +242,7 @@ const fOf=s=>s>=75?1:s>=55?.8:.6;
 const CPK=()=>goal.ctl||42,DPK=()=>goal.dpw||3500,LPK=()=>(goal.lgh||6)*60,PKd=()=>Date.parse(goal.d+"T08:00:00")-14*864e5;
 function CTLn(){const x=(typeof WL!=="undefined"?WL:[]).slice().reverse().find(w=>w.ctl!=null);if(x)return{c:x.ctl,d:x.d,src:"icu"};const ac=acts.filter(a=>LV(a)!=null);return{c:ewC(ac,Date.now())/10,d:dKey(Date.now()),src:"app"}}
 function wkDp(t0,t1,arr){return(arr||acts).filter(a=>a.t>=t0&&a.t<t1&&a.type!=="renfo"&&a.type!=="patin").reduce((s,a)=>s+(a.asc>0?a.asc:0),0)}
-function trA(){if(!goal.tr||goal.tr.dd!==goal.d){const n=CTLn(),D=864e5,now=Date.now();goal.tr={t:Date.parse(n.d+"T12:00"),c:Math.round(n.c*10)/10,dp:Math.round(wkDp(now-28*D,now)/4),dd:goal.d};st.set("g",goal)}return goal.tr}
+function trA(){if(!goal.tr||goal.tr.dd!==goal.d||goal.tr.src!=="icu"&&CTLn().src==="icu"){const n=CTLn(),D=864e5,now=Date.now();goal.tr={t:Date.parse(n.d+"T12:00"),c:Math.round(n.c*10)/10,dp:Math.round(wkDp(now-28*D,now)/4),dd:goal.d,src:n.src};st.set("g",goal)}return goal.tr}
 const trP=t=>{const a=trA(),p=PKd();return p>a.t?Math.max(0,Math.min(1,(t-a.t)/(p-a.t))):1};
 const ctlT=t=>{const a=trA();return a.c+(CPK()-a.c)*trP(t)},trSl=()=>{const a=trA(),p=PKd();return p>a.t?(CPK()-a.c)/((p-a.t)/(7*864e5)):0};
 const dpT=t=>{const a=trA();return Math.max(a.dp,300)+(DPK()-Math.max(a.dp,300))*trP(t)};
@@ -546,7 +546,7 @@ async function pick(){
 $("#pk").onclick=()=>dir?readDir():pick();
 $("#pk2").onclick=pick;
 (async()=>{try{if(window.showDirectoryPicker){dir=await idb("get");if(dir){$("#dn").textContent="Dossier mémorisé : "+dir.name;$("#pk").textContent="Relire le dossier"}}}catch(e){}})();
-const VER="v261129.2";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
+const VER="v261129.3";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
 const setOpen=on=>{$("#set").hidden=!on;document.documentElement.classList.toggle("slock",on);if(on)$("#stc").focus();else $("#stb").focus()};
 $("#stb").onclick=()=>setOpen(true);$("#stc").onclick=()=>setOpen(false);
 document.addEventListener("click",e=>{if(e.target.closest("[data-open-set]")){e.preventDefault();setOpen(true)}});
