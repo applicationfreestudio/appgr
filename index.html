@@ -322,9 +322,11 @@ function ldChip(b,r){const t=b.v<40?'':plan(b.k,r).t2;return t?'<div><b>'+t+'</b
 function formDraw(){const el=$("#frm");if(!el)return;const r=ready(),v=r.s,a=Math.round(rec.wr*.5),e=Math.round((rec.en-1)/4*30),c=Math.round((5-rec.so)/4*20),w=a+e+c-v;
  const vd=v<35?["repos actif conseillé","var(--risk)"]:v<55?["séance réduite à 60 %","var(--warn)"]:v<75?["séance réduite à 80 %","var(--vigt)"]:["séance complète","var(--prog)"];
  el.innerHTML='<div class="fh"><b>Niveau de forme</b><span class="fv">'+v+'<small>/100</small></span></div><div class="fb" role="img" aria-label="Niveau de forme '+v+' sur 100"><i style="left:'+Math.min(99,Math.max(1,v))+'%"></i></div><p class="why"><b style="color:'+vd[1]+'">'+vd[0][0].toUpperCase()+vd[0].slice(1)+'</b><br>Récup. '+a+'/50 · énergie '+e+'/30 · courbatures '+c+'/20'+(w>0?'<br>Montre : récupération en cours −'+w:'')+'</p>'}
-function tpsDraw(T,c,ks){const e=$("#tps");if(!e)return;const w1=W1(),pl={marche:0,renfo:0,hiit:0};FUT.forEach(x=>{if(x.t<w1&&pl[x.type]!=null)pl[x.type]++});
+let TPSA=null,TPSQ=0,TPSK="";const tpsUpd=()=>{if(TPSA)tpsDraw(...TPSA)};
+function calWin(){const D=864e5,el=$("#cal"),t0=new Date();t0.setHours(0,0,0,0);let last=t0.getTime();if(el&&el.children.length){const r=el.getBoundingClientRect();let m=null;for(const c of el.children){const b=c.getBoundingClientRect();if(b.left+b.width/2<r.right&&b.right>r.left)m=+c.dataset.t}if(m!=null)last=m}const e=last+D;return[e-PL.per*D,e]}
+function tpsDraw(T,c,ks){TPSA=[T,c,ks];const e=$("#tps");if(!e)return;const [ws_,we_]=calWin(),k_=ws_+"|"+FUT.length+"|"+acts.length;if(k_===TPSK&&e.firstChild)return;TPSK=k_;const now_=Date.now(),pl={marche:0,renfo:0,hiit:0},cw={marche:0,renfo:0,hiit:0};FUT.forEach(x=>{if(x.t>=ws_&&x.t<we_&&pl[x.type]!=null)pl[x.type]++});acts.forEach(a=>{if(a.t>=ws_&&a.t<we_&&a.t<=now_&&cw[a.type]!=null)cw[a.type]++});c=cw;
  const F=d=>new Date(d).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"}),S=SHp(),pb=(()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()-(PL.per-1)*864e5})(),cp={marche:0,renfo:0,hiit:0};acts.forEach(a=>{if(a.t>=pb&&cp[a.type]!=null)cp[a.type]++});const ep=k=>T[k],tc=ks.reduce((s,k)=>s+cp[k],0),te=ks.reduce((s,k)=>s+T[k],0),ck=(a,b)=>a>=b?'<i class="okc" aria-label="fait">✓</i>':'';
- e.innerHTML='<div class="ptg"><div class="pth"><b>Plan d’entraînement sur '+PL.per+' jours</b><p class="pld">'+F(W0())+' → '+F(w1-1)+'</p></div><div class="rch" title="Séances faites sur les '+PL.per+' derniers jours, aujourd’hui compris / prévues au plan"><small class="rcl">Réalisé</small><div class="rc rc0"><span class="rn">'+ck(tc,te)+tc+'<small> / '+te+'</small></span></div></div>'
+ e.innerHTML='<div class="ptg"><div class="pth"><b>Plan d’entraînement sur '+PL.per+' jours</b><p class="pld">'+F(ws_)+' → '+F(we_-1)+'</p></div><div class="rch" title="Séances faites sur les '+PL.per+' derniers jours, aujourd’hui compris / prévues au plan"><small class="rcl">Réalisé</small><div class="rc rc0"><span class="rn">'+ck(tc,te)+tc+'<small> / '+te+'</small></span></div></div>'
   +ks.map((k,i)=>{const p=pl[k],x=c[k]+p,ex=Math.max(0,x-T[k]);let d="";for(let i=0;i<T[k];i++)d+='<span class="dot'+(i<c[k]?' on':i<x?' pl':'')+'"></span>';if(ex){d+='<span class="dpl">+</span>';for(let i=0;i<ex;i++)d+='<span class="dot pl"></span>'}
   return '<div class="ptl"><b>'+LB[k]+'</b><div class="dots" style="color:'+CL[k]+'">'+(d||'–')+'</div></div><div class="rc'+(i===ks.length-1?' rcz':'')+'"><span class="rn">'+ck(cp[k],ep(k))+cp[k]+'<small> / '+ep(k)+'</small></span></div>'}).join("")+'</div>'}
 function bilDraw(L){const el=$("#bil");if(!el)return;const D=864e5,now=Date.now(),N=v=>Math.round(v).toLocaleString("fr-FR"),hm=m=>Math.floor(m/60)+" h "+String(Math.round(m%60)).padStart(2,"0");
@@ -393,13 +395,14 @@ function calZoom(c){const dd=CALD[+c.dataset.day];if(!dd)return;const q=dd.slice
 function drawCal(ps){
  const el=$("#cal");if(!el)return;CALD={};const t0=new Date();t0.setHours(0,0,0,0);const T=t0.getTime(),D=864e5,first=acts.length?Math.min(...acts.map(a=>a.t)):T,nb=Math.min(90,Math.max(9,Math.ceil((T-first)/D)+1));let sp="";
  for(let i=-nb;i<=21;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const s=d.getTime(),e=new Date(d).setDate(d.getDate()+1),dd=i>0?FUT.filter(a=>a.t>=s&&a.t<e):acts.filter(a=>a.t>=s&&a.t<e).concat(i===0?FUT.filter(a=>a.t>=s&&a.t<e):[]),m=d.getDate()===1||i===-nb,mu=dd.length>1;if(mu)CALD[s]=dd;
-  sp+='<div class="dy'+(i?'':' now')+(i>0?' fu':'')+(mu?' mu':'')+'"'+(i===0?' id="calt"':'')+(mu?' data-day="'+s+'" role="button" tabindex="0" aria-label="Détail des '+dd.length+' séances du '+d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'"':'')+'><b>'+d.toLocaleDateString("fr-FR",{weekday:"short"}).slice(0,3)+'</b><span class="dn">'+d.getDate()+(m?'<small>/'+(d.getMonth()+1)+'</small>':'')+'</span>'+calCell(dd)+'</div>'}
+  sp+='<div class="dy'+(i?'':' now')+(i>0?' fu':'')+(mu?' mu':'')+'" data-t="'+s+'"'+(i===0?' id="calt"':'')+(mu?' data-day="'+s+'" role="button" tabindex="0" aria-label="Détail des '+dd.length+' séances du '+d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'"':'')+'><b>'+d.toLocaleDateString("fr-FR",{weekday:"short"}).slice(0,3)+'</b><span class="dn">'+d.getDate()+(m?'<small>/'+(d.getMonth()+1)+'</small>':'')+'</span>'+calCell(dd)+'</div>'}
  el.innerHTML=sp;
  const pick=t=>{const c=t.closest&&t.closest(".dy[data-day]");if(c)calZoom(c)};
  el.onclick=e=>pick(e.target);el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.day){e.preventDefault();pick(e.target)}};
  const col=el.firstElementChild?el.firstElementChild.getBoundingClientRect().width+3:30,today=()=>{const c=$("#calt");if(!c)return;el.style.scrollSnapType="none";el.scrollLeft+=c.getBoundingClientRect().right-el.getBoundingClientRect().right+2;requestAnimationFrame(()=>el.style.scrollSnapType="")};
  ["pointerdown","wheel","touchstart","keydown"].forEach(t=>el.addEventListener(t,()=>{calUser=true},{passive:true}));
  if(calUser&&ps!=null)el.scrollLeft=ps;else{today();requestAnimationFrame(today);setTimeout(today,300);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!calUser)today()})}
+ el.addEventListener("scroll",()=>{if(!TPSQ){TPSQ=1;requestAnimationFrame(()=>{TPSQ=0;tpsUpd()})}},{passive:true});requestAnimationFrame(tpsUpd);setTimeout(tpsUpd,350);
  document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=()=>{calUser=true;const v=+b.dataset.cv;if(!v)el.scrollBy({left:$("#calt").getBoundingClientRect().right-el.getBoundingClientRect().right+2,behavior:"smooth"});else el.scrollBy({left:v*col*7,behavior:"smooth"})});
 }
 function chart(){
@@ -546,7 +549,7 @@ async function pick(){
 $("#pk").onclick=()=>dir?readDir():pick();
 $("#pk2").onclick=pick;
 (async()=>{try{if(window.showDirectoryPicker){dir=await idb("get");if(dir){$("#dn").textContent="Dossier mémorisé : "+dir.name;$("#pk").textContent="Relire le dossier"}}}catch(e){}})();
-const VER="v261129.3";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
+const VER="v261129.4";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
 const setOpen=on=>{$("#set").hidden=!on;document.documentElement.classList.toggle("slock",on);if(on)$("#stc").focus();else $("#stb").focus()};
 $("#stb").onclick=()=>setOpen(true);$("#stc").onclick=()=>setOpen(false);
 document.addEventListener("click",e=>{if(e.target.closest("[data-open-set]")){e.preventDefault();setOpen(true)}});
