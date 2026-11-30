@@ -247,7 +247,7 @@ const trP=t=>{const a=trA(),p=PKd();return p>a.t?Math.max(0,Math.min(1,(t-a.t)/(
 const ctlT=t=>{const a=trA();return a.c+(CPK()-a.c)*trP(t)},trSl=()=>{const a=trA(),p=PKd();return p>a.t?(CPK()-a.c)/((p-a.t)/(7*864e5)):0};
 const dpT=t=>{const a=trA();return Math.max(a.dp,300)+(DPK()-Math.max(a.dp,300))*trP(t)};
 let TRK=null;function trK(){if(TRK)return TRK;const n=CTLn(),C=ewC(acts.filter(a=>LV(a)!=null),Date.now());TRK=n.src==="icu"&&n.c>1&&C>0?Math.max(.5,Math.min(3,C/(10*n.c))):1;return TRK}
-const trB=t=>10*trK()*(ctlT(t)+6*Math.max(0,trSl())),trG=(g,P,C,t)=>(P==="taper"||dlw(t)||C<5||!goal.d)?g:Math.max(g,Math.min(1.3,trB(t)/C));
+const trB=t=>10*trK()*(ctlT(t)+(TAU_C-TAU_A)/7*Math.max(0,trSl())),trG=(g,P,C,t)=>(P==="taper"||dlw(t)||C<5||!goal.d)?g:Math.max(g,Math.min(1.3,trB(t)/C));
 function LGt(t,arr){const D=864e5,ph_=phase((Date.parse(goal.d+"T08:00:00")-t)/(7*D)),ref=(arr||acts).filter(a=>a.type==="marche"&&a.t<t&&t-a.t<30*D&&a.dur).reduce((m,a)=>Math.max(m,a.dur),0),cap=75+(LPK()-75)*trP(t);
  let m=Math.min(Math.max(75,ref*1.15),Math.max(75,cap));if(ph_==="taper")m*=.6;else if(dlw(t))m*=.7;return Math.round(m/5)*5}
 function avgT(ty,arr){const x=(arr||acts).filter(a=>a.type===ty&&LV(a)!=null&&a.dur).sort((a,b)=>b.t-a.t).slice(0,8);return{ep:x.length?x.reduce((s,a)=>s+LV(a),0)/x.length:(ty==="hiit"?25:ty==="marche"?40:30),du:x.length?x.reduce((s,a)=>s+a.dur,0)/x.length:(ty==="hiit"?20:45),n:x.length}}
@@ -549,7 +549,7 @@ async function pick(){
 $("#pk").onclick=()=>dir?readDir():pick();
 $("#pk2").onclick=pick;
 (async()=>{try{if(window.showDirectoryPicker){dir=await idb("get");if(dir){$("#dn").textContent="Dossier mémorisé : "+dir.name;$("#pk").textContent="Relire le dossier"}}}catch(e){}})();
-const VER="v261129.7";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
+const VER="v261130.1";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
 const setOpen=on=>{$("#set").hidden=!on;document.documentElement.classList.toggle("slock",on);if(on)$("#stc").focus();else $("#stb").focus()};
 $("#stb").onclick=()=>setOpen(true);$("#stc").onclick=()=>setOpen(false);
 document.addEventListener("click",e=>{if(e.target.closest("[data-open-set]")){e.preventDefault();setOpen(true)}});
