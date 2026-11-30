@@ -327,7 +327,7 @@ function calWin(){const D=864e5,el=$("#cal"),t0=new Date();t0.setHours(0,0,0,0);
 function tpsDraw(T,c,ks){TPSA=[T,c,ks];const e=$("#tps");if(!e)return;const [ws_,we_]=calWin(),k_=ws_+"|"+FUT.length+"|"+acts.length;if(k_===TPSK&&e.firstChild)return;TPSK=k_;const now_=Date.now(),pl={marche:0,renfo:0,hiit:0},cw={marche:0,renfo:0,hiit:0};FUT.forEach(x=>{if(x.t>=ws_&&x.t<we_&&pl[x.type]!=null)pl[x.type]++});acts.forEach(a=>{if(a.t>=ws_&&a.t<we_&&a.t<=now_&&cw[a.type]!=null)cw[a.type]++});c=cw;
  const F=d=>new Date(d).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"}),S=SHp(),pb=(()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()-(PL.per-1)*864e5})(),cp={marche:0,renfo:0,hiit:0};acts.forEach(a=>{if(a.t>=pb&&cp[a.type]!=null)cp[a.type]++});const ep=k=>T[k],tc=ks.reduce((s,k)=>s+cp[k],0),te=ks.reduce((s,k)=>s+T[k],0),ck=(a,b)=>a>=b?'<i class="okc" aria-label="fait">✓</i>':'';
  e.innerHTML='<div class="ptg"><div class="pth"><b>Plan d’entraînement sur '+PL.per+' jours</b><p class="pld">'+F(ws_)+' → '+F(we_-1)+'</p></div><div class="rch" title="Séances faites sur les '+PL.per+' derniers jours, aujourd’hui compris / prévues au plan"><small class="rcl">Réalisé</small><div class="rc rc0"><span class="rn">'+ck(tc,te)+tc+'<small> / '+te+'</small></span></div></div>'
-  +ks.map((k,i)=>{const p=pl[k],x=c[k]+p,ex=Math.max(0,x-T[k]);let d="";for(let i=0;i<T[k];i++)d+='<span class="dot'+(i<c[k]?' on':i<x?' pl':'')+'"></span>';if(ex){d+='<span class="dpl">+</span>';for(let i=0;i<ex;i++)d+='<span class="dot pl"></span>'}
+  +ks.map((k,i)=>{const p=pl[k],x=c[k]+p,ex=Math.max(0,x-T[k]);let d="";for(let i=0;i<T[k];i++)d+='<span class="dot'+(i<c[k]?' on':i<x?' pl':'')+'"></span>';if(ex){d+='<span class="dpl">+</span>';for(let i=T[k];i<x;i++)d+='<span class="dot'+(i<c[k]?' on':' pl')+'"></span>'}
   return '<div class="ptl"><b>'+LB[k]+'</b><div class="dots" style="color:'+CL[k]+'">'+(d||'–')+'</div></div><div class="rc'+(i===ks.length-1?' rcz':'')+'"><span class="rn">'+ck(cp[k],ep(k))+cp[k]+'<small> / '+ep(k)+'</small></span></div>'}).join("")+'</div>'}
 function bilDraw(L){const el=$("#bil");if(!el)return;const D=864e5,now=Date.now(),N=v=>Math.round(v).toLocaleString("fr-FR"),hm=m=>Math.floor(m/60)+" h "+String(Math.round(m%60)).padStart(2,"0");
  if(!goal.d||acts.length<3){el.innerHTML='<p class="why">Il faut un objectif daté et quelques semaines de séances pour établir le bilan.</p>';return}
@@ -549,7 +549,7 @@ async function pick(){
 $("#pk").onclick=()=>dir?readDir():pick();
 $("#pk2").onclick=pick;
 (async()=>{try{if(window.showDirectoryPicker){dir=await idb("get");if(dir){$("#dn").textContent="Dossier mémorisé : "+dir.name;$("#pk").textContent="Relire le dossier"}}}catch(e){}})();
-const VER="v261130.1";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
+const VER="v261130.2";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
 const setOpen=on=>{$("#set").hidden=!on;document.documentElement.classList.toggle("slock",on);if(on)$("#stc").focus();else $("#stb").focus()};
 $("#stb").onclick=()=>setOpen(true);$("#stc").onclick=()=>setOpen(false);
 document.addEventListener("click",e=>{if(e.target.closest("[data-open-set]")){e.preventDefault();setOpen(true)}});
