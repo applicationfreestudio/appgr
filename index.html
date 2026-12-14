@@ -82,22 +82,29 @@ section.efs .edt .ea{display:flex;flex-direction:column;justify-content:space-be
 .bkl{display:block;font-size:10px;line-height:1.3;font-weight:700;color:var(--bk);letter-spacing:.02em}
 .bkin .bkx{animation:bkpop .4s cubic-bezier(.3,1.6,.5,1)}@keyframes bkpop{from{transform:scale(.2) rotate(-90deg);opacity:0}}@media (prefers-reduced-motion:reduce){.bkin .bkx{animation:none}.dy{transition:none}}
 html,body{overscroll-behavior-y:contain}
+section.hx{margin-top:14px!important;margin-bottom:14px}
+#psc{position:fixed;left:50%;transform:translate(-50%,-8px);z-index:60;width:min(78vw,330px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px 8px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px;line-height:1.4;cursor:pointer}
+#psc[hidden]{display:none}#psc p{margin:4px 0}#psc .why{font-size:15px}
+#psc .pst{display:flex;align-items:center;gap:8px;font:700 18px "Barlow Condensed",sans-serif;margin-bottom:4px;padding-right:22px}#psc .pst svg{color:var(--pine)}
+#psc .psx{position:absolute;top:6px;right:12px;font-size:22px;color:var(--mut)}
+.psp{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--pine);animation:ptrs .8s linear infinite;flex:none}
+
 .sth .ti{gap:.15em!important}.sbk{background:none!important;border:0!important;padding:4px 0!important;margin:0 0 0 -8px;color:var(--ink)!important;display:inline-flex;align-items:center;cursor:pointer;box-shadow:none!important}
 #set section{padding:10px 14px;margin:10px 0}#set details.fold>summary{padding:2px 0}#set details.fold>summary h2{font-size:20px}#set details.fold>summary .h2i svg{width:20px;height:20px}
 
 :root button.hbtn{width:42px;min-width:42px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 :root button.hbtn.bk{width:auto;padding:0 14px 0 10px;border-radius:21px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-section.hx{position:relative;overflow:hidden;border:0;border-radius:18px;padding:18px 16px 16px;margin-top:8px;color:#fff;background:linear-gradient(155deg,color-mix(in srgb,var(--acl,#2F5D50) 80%,#fff) 0%,var(--acl,#2F5D50) 55%,color-mix(in srgb,var(--acl,#2F5D50) 78%,#000) 100%)}
+section.hx{position:relative;overflow:hidden;border:0;border-radius:18px;padding:16px;margin-top:8px;color:#fff;background:linear-gradient(155deg,color-mix(in srgb,var(--acl,#2F5D50) 80%,#fff) 0%,var(--acl,#2F5D50) 55%,color-mix(in srgb,var(--acl,#2F5D50) 78%,#000) 100%)}
 .hxs{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px;pointer-events:none}
-.hxrow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.hxrow{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
 .hxc{display:flex;align-items:center;gap:5px}.hxj{display:flex;align-items:center;gap:5px}
 .hxj i,.hxd i{font:700 46px/1 "Barlow Condensed",sans-serif;font-style:normal;width:42px;height:62px;border-radius:11px;display:flex;align-items:center;justify-content:center}
 .hxj i{background:#fff;color:var(--acl,#2F5D50);box-shadow:0 3px 8px rgba(0,0,0,.18)}.hxj em{font:700 34px "Barlow Condensed",sans-serif;font-style:normal;opacity:.9}
 .hxd{display:flex;gap:5px}.hxd i{background:rgba(0,0,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -31px 0 rgba(255,255,255,.04),0 3px 8px rgba(0,0,0,.15)}
 .hxi{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.2;min-width:0;gap:5px}.hxi b{font:700 26px/1.05 "Barlow Condensed",sans-serif;color:#fff}.hxi span{font:500 14px Barlow,sans-serif;opacity:.88;white-space:nowrap}
 .hxg{position:relative;margin-bottom:16px}.hxgt{display:flex;justify-content:space-between;align-items:baseline;font:500 13px Barlow,sans-serif;margin-bottom:6px}.hxgt span{opacity:.85}.hxgt b{font:600 13px Barlow,sans-serif}.hxgb{height:8px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden}.hxgb div{height:100%;border-radius:8px;background:#fff}
-section.hx .bar.hxb{position:relative;border:0!important;background:none;padding:0;gap:5px;height:auto!important}
+section.hx .bar.hxb{margin:0!important;position:relative;border:0!important;background:none;padding:0;gap:5px;height:auto!important}
 section.hx .bar.hxb div{background:rgba(255,255,255,.10)!important;color:rgba(255,255,255,.8)!important;font:500 12px Barlow,sans-serif;padding:6px 3px;border-radius:10px;border:1px solid rgba(255,255,255,.22)!important;justify-content:center;overflow:hidden;white-space:nowrap;min-width:0}
 section.hx .bar.hxb div.on{background:#fff!important;color:var(--acl,#2F5D50)!important;font-weight:700;border-color:#fff!important;box-shadow:0 2px 8px rgba(0,0,0,.2);flex-shrink:0!important;min-width:max-content;padding:6px 10px}
 #syb{display:none!important}
@@ -648,7 +655,7 @@ async function pick(){
 $("#pk").onclick=()=>dir?readDir():pick();
 $("#pk2").onclick=pick;
 (async()=>{try{if(window.showDirectoryPicker){dir=await idb("get");if(dir){$("#dn").textContent="Dossier mémorisé : "+dir.name;$("#pk").textContent="Relire le dossier"}}}catch(e){}})();
-const VER="v261214.7";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
+const VER="v261214.8";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
 const setOpen=on=>{$("#set").hidden=!on;document.documentElement.classList.toggle("slock",on);if(on)$("#stc").focus();else $("#stb").focus()};
 $("#stb").onclick=()=>setOpen(true);$("#stc").onclick=()=>setOpen(false);
 document.addEventListener("click",e=>{if(e.target.closest("[data-open-set]")){e.preventDefault();setOpen(true)}});
@@ -687,9 +694,10 @@ const ivRun=async full=>{const b=$("#ivs");b.disabled=true;$("#ivf").disabled=tr
  const w=await ivWell(full?365:120);ivMsg((full?"Relecture complète sur 365 jours : ":"")+files.length+" séance(s) récupérée(s)"+(u?" · D+ mis à jour pour "+u+" séance(s)":"")+(ICUT?" · charge mise à jour pour "+ICUT+" séance(s)":"")+(k?" · charge du gilet reprise pour "+k+" séance(s)":"")+(ko?", "+ko+" sans fichier lisible":"")+($("#err").textContent?" · "+$("#err").textContent:"")+w+".")
 }catch(e){ivMsg(e.u||"Erreur inattendue pendant la synchronisation.");return false}finally{b.disabled=false;$("#ivf").disabled=false}};
 let SYNCP=null;$("#ivf").onclick=()=>$("#ivs").onclick(true);$("#ivs").onclick=full=>{if(SYNCP)return SYNCP;const y=$("#syb");y.classList.add("spin");y.setAttribute("aria-busy","true");SYNCP=ivRun(full===true).then(r=>{const ok=r!==false;if(ok){st.set("ivlast",Date.now());const c=st.get("cf",null);if(c&&c.a&&window.cfSend)cfSend(true)}return ok}).finally(()=>{SYNCP=null;y.classList.remove("spin");y.removeAttribute("aria-busy")});return SYNCP};
-async function pullRefresh(){let msg="";if(IV.k&&navigator.onLine){const ok=await $("#ivs").onclick();msg=ok?$("#ivm").textContent:"Synchronisation impossible : "+$("#ivm").textContent;if(ok)wellRetry&&wellRetry(true)}else if(!IV.k)msg="Aucune clé intervals.icu : synchronisation non lancée.";
- try{const t=await(await fetch("./index.html?v="+Date.now(),{cache:"no-store"})).text(),m=t.match(/VER="(v[\d.]+)"/);if(m&&m[1]!==VER){toast("Nouvelle version "+m[1]+" : rechargement…");const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update().catch(()=>{});setTimeout(()=>location.reload(),900);return}}catch(e){}
- if(msg)toast(msg)}
+function psc(h,busy,auto){let e=$("#psc");if(!e){e=document.createElement("div");e.id="psc";e.setAttribute("role","status");e.onclick=()=>{e.hidden=true};document.body.appendChild(e)}clearTimeout(psc.t);e.innerHTML='<b class="pst">'+(busy?'<span class="psp"></span>':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>')+'Synchronisation intervals.icu</b>'+h+(busy?'':'<span class="psx" aria-hidden="true">×</span>');const hx=$("section.hx")||$(".hero");const y=hx?Math.max(70,hx.getBoundingClientRect().bottom):90;e.hidden=false;e.style.top=y+"px";if(auto)psc.t=setTimeout(()=>{e.hidden=true},auto)}
+async function pullRefresh(){if(!IV.k){psc('<p>Aucune clé intervals.icu enregistrée : saisissez-la dans Paramètres.</p>',0,6000)}else if(!navigator.onLine){psc('<p>Pas de connexion internet.</p>',0,6000)}else{psc('<p>Lecture des séances et de la nuit…</p>',1);const ok=await $("#ivs").onclick();if(ok&&window.wellRetry)await wellRetry(true);const fin=$("#ivm").textContent,w=WL.length?WL.filter(x=>x.hrv!=null||x.rhr!=null||x.ss!=null).pop():null,a=autoRec();
+ psc('<p class="'+(ok?"symok":"msg")+'">'+String(fin).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c])+'</p>'+(ok&&w?'<p class="why">Dernière nuit ('+new Date(w.d+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})+') : '+[w.ss!=null?"sommeil "+Math.round(w.ss)+"/100":"",w.ahr!=null?"FC moy. "+Math.round(w.ahr)+" bpm":"",w.rhr!=null?"FC repos "+Math.round(w.rhr)+" bpm":""].filter(Boolean).join(" · ")+'</p>':'')+(ok&&a?'<p>Récupération : <b>'+a.s+'</b>/100</p>':'')+(ok?'<p class="why">'+acts.length+' séances en mémoire.</p>':''),0,ok?9000:15000)}
+ try{const t=await(await fetch("./index.html?v="+Date.now(),{cache:"no-store"})).text(),m=t.match(/VER="(v[\d.]+)"/);if(m&&m[1]!==VER){toast("Nouvelle version "+m[1]+" : rechargement…");const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update().catch(()=>{});setTimeout(()=>location.reload(),1500);return}}catch(e){}}
 (()=>{const P=document.createElement("div");P.id="ptr";P.setAttribute("aria-hidden","true");P.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>';document.body.appendChild(P);
  let y0=null,d=0,busy=false;const ok=e=>!busy&&scrollY<=0&&$("#set").hidden&&!document.documentElement.classList.contains("slock")&&!(e.target.closest&&e.target.closest(".cal,#ech,input,.cdz,#sym"));
  const set=v=>{d=v;P.style.transform="translate(-50%,"+(v-56)+"px) rotate("+(v*3.2)+"deg)";P.style.opacity=Math.min(1,v/50);P.classList.toggle("rdy",v>=70)};
