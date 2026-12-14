@@ -5,7 +5,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#11181D"><script>try{var th=JSON.parse(localStorage.getItem("thm")||"null");if(th==="light"||th==="dark")document.documentElement.setAttribute("data-theme",th);var a=JSON.parse(localStorage.getItem("acc")||"null");if(a&&a!=="vert")document.documentElement.setAttribute("data-acc",a)}catch(e){}</script><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#E8ECEE;--card:#F6F8F9;--ink:#14212B;--mut:#5A6B76;--pine:#2F5D50;--ice:#4E86B0;--warn:#B4492F;--line:#CBD3D8;--prog:#1F8A5B;--vig:#FFCF1F;--risk:#D2321C;--zt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root{--rest:#4FA36B;--bg:#E8ECEE;--card:#F6F8F9;--ink:#14212B;--mut:#5A6B76;--pine:#2F5D50;--ice:#4E86B0;--warn:#B4492F;--line:#CBD3D8;--prog:#1F8A5B;--vig:#FFCF1F;--risk:#D2321C;--zt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11181D;--card:#1A242B;--ink:#E6ECEF;--mut:#93A3AD;--pine:#6FB39E;--ice:#7DB0D6;--warn:#E08466;--line:#2B3841;--prog:#3CC98A;--vig:#FFDA3D;--risk:#FF5A3C;--zt:#10201B;color-scheme:dark}}
 :root[data-theme="dark"]{--zt:#10201B;--prog:#3CC98A;--vig:#FFDA3D;--risk:#FF5A3C;--bg:#11181D;--card:#1A242B;--ink:#E6ECEF;--mut:#93A3AD;--pine:#6FB39E;--ice:#7DB0D6;--warn:#E08466;--line:#2B3841;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -82,7 +82,9 @@ section.efs .edt .ea{display:flex;flex-direction:column;justify-content:space-be
 .bkl{display:block;font-size:10px;line-height:1.3;font-weight:700;color:var(--bk);letter-spacing:.02em}
 .bkin .bkx{animation:bkpop .4s cubic-bezier(.3,1.6,.5,1)}@keyframes bkpop{from{transform:scale(.2) rotate(-90deg);opacity:0}}@media (prefers-reduced-motion:reduce){.bkin .bkx{animation:none}.dy{transition:none}}
 html,body{overscroll-behavior-y:contain}#best.best,.rt,details.pad{--hc2:var(--pine);position:relative;margin-left:-16px!important;margin-right:-16px!important;border-radius:0!important;border:0!important;padding-left:22px!important;padding-right:16px!important;background:color-mix(in srgb,var(--hc2) 8%,var(--card))!important}.rt{--hc2:var(--warn)}
-#best.best::before,.rt::before,details.pad::before{content:"";position:absolute;pointer-events:none;left:8px;top:14px;bottom:16px;width:5px;border-radius:5px;background:var(--hc2)}.rt::before{top:19px}details.pad::before{top:12px;bottom:10px;background:color-mix(in srgb,var(--hc2) 40%,transparent)}
+.bk2::before,.rt::before{content:"";position:absolute;pointer-events:none;left:8px;top:14px;bottom:16px;width:5px;border-radius:5px;background:var(--hc2)}.rt::before{top:19px}
+#best.best{background:none!important;padding:0!important}.bk2{position:relative;padding:10px 16px 12px 22px;background:color-mix(in srgb,var(--hc2) 9%,var(--card))}.bk2+.bk2{margin-top:0}.rsd{padding-top:6px!important;padding-bottom:6px!important}.rsd .rst{line-height:1.1!important}
+.rsd .rst{display:block;font:700 26px "Barlow Condensed",sans-serif!important;color:var(--rest)!important}.rsd .why{margin:2px 0 0}.rsd::before{top:10px!important;bottom:9px!important}
 
 section.hx{margin-top:14px!important;margin-bottom:14px}
 #psw{display:grid;grid-template-rows:0fr;opacity:0;margin-top:-14px;transition:grid-template-rows .4s ease,opacity .35s ease,margin-top .4s ease}#psw.on{grid-template-rows:1fr;opacity:1;margin-top:0}#psw>div{overflow:hidden;min-height:0}
@@ -460,14 +462,15 @@ function bestDraw(L,r0,b){const el=$("#best");if(!el)return;const SH2=x=>String(
  if(!f||acts.filter(a=>LV(a)!=null).length<3){el.innerHTML=old();return}
  const fu=f.t-t0>=D,q=fu?(()=>{const dn=Date.now;Date.now=()=>f.t;try{return relev(f.type,Object.assign({},r0,{s:Math.max(r0.s,75)}))}finally{Date.now=dn}})():relev(f.type,r0),kg=(plan(f.type,r0).t2||"").match(/^[\d,.]+\s*kg/);
  const hm=m=>m>=90?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):N(m)+' min',sz2=tiles(f),ttl=hikeLink(f,f.lg?'Sortie longue':LB[f.type]),rsx=f.lg?[f.why].concat(q.rs):q.rs;
- if(f.t-t0<D){el.innerHTML='<small>Séance conseillée aujourd’hui</small><div><b>'+ttl+'</b><span>'+q.v+' %</span></div>'+sz2+'<p class="why">'+BR(rsx)+'</p>';return}
+ const col=f.lg?CL.marche:(CL[f.type]||CL.base);
+ if(f.t-t0<D){el.innerHTML='<div class="bk2" style="--hc2:'+col+'"><small>Séance conseillée aujourd’hui</small><div><b>'+ttl+'</b><span>'+q.v+' %</span></div>'+sz2+'<p class="why">'+BR(rsx)+'</p></div>';return}
  const td=acts.filter(a=>a.t>=t0),tss=td.reduce((s,a)=>s+(LV(a)||0),0),rs=[];
  if(BLKS().has(dKey(t0)))rs.push('journée bloquée');else if(td.length)rs.push(td.length+' séance'+(td.length>1?'s':'')+' faite'+(td.length>1?'s':'')+' · '+N(tss)+'\u00a0TSS');
  else if(L.rw>1)rs.push('récupération encore ≈\u00a0'+Math.round(L.rw)+'\u00a0h');
  else if(L.full)rs.push('charge conseillée sur 10 jours atteinte');
  else rs.push('charge utile atteinte');
  const dd=Math.round((new Date(f.t).setHours(0,0,0,0)-t0)/D),jl=dd===1?'demain':new Date(f.t).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric"});
- const fw=[].concat(f.why||[]).filter(x=>typeof x==="string"&&x);el.innerHTML='<small>Prochaine séance · '+jl+'</small><div><b>'+ttl+'</b><span>'+q.v+' %</span></div>'+sz2+'<p class="why"><b class="rp">Aujourd’hui : repos</b> · '+BR(rs)+(fw.length?'<br>'+BR(fw):'')+'</p>'}
+ const fw=[].concat(f.why||[]).filter(x=>typeof x==="string"&&x);el.innerHTML='<div class="bk2 rsd" style="--hc2:var(--rest)"><b class="rst">Aujourd’hui : repos</b><p class="why">'+BR(rs)+'</p></div><div class="bk2" style="--hc2:'+col+'"><small>Prochaine séance · '+jl+'</small><div><b>'+ttl+'</b><span>'+q.v+' %</span></div>'+sz2+(fw.length?'<p class="why">'+BR(fw)+'</p>':'')+'</div>'}
 let FUT=[],calInit=false,calUser=false;
 var HKM=st.get("hkmc",null);
 function hkmMsg(t){const e=$("#hkmm");if(!e)return;const m=HKM;e.textContent=t||(m?"Modèle App Hike du "+new Date(m.at).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(m.fit?" · ajusté sur "+m.fit.phases+" phases":" · sans ajustement FC"+(m.fitError?" ("+m.fitError+")":""))+" : TSS des marches et HIT prévus calculée comme dans App Hike.":"Sans modèle : TSS prévue estimée par App GR.")}
@@ -659,7 +662,7 @@ async function pick(){
 $("#pk").onclick=()=>dir?readDir():pick();
 $("#pk2").onclick=pick;
 (async()=>{try{if(window.showDirectoryPicker){dir=await idb("get");if(dir){$("#dn").textContent="Dossier mémorisé : "+dir.name;$("#pk").textContent="Relire le dossier"}}}catch(e){}})();
-const VER="v261214.12";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
+const VER="v261214.13";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
 const setOpen=on=>{$("#set").hidden=!on;document.documentElement.classList.toggle("slock",on);if(on)$("#stc").focus();else $("#stb").focus()};
 $("#stb").onclick=()=>setOpen(true);$("#stc").onclick=()=>setOpen(false);
 document.addEventListener("click",e=>{if(e.target.closest("[data-open-set]")){e.preventDefault();setOpen(true)}});
