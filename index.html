@@ -82,7 +82,7 @@ section.efs .edt .ea{display:flex;flex-direction:column;justify-content:space-be
 .bkl{display:block;font-size:10px;line-height:1.3;font-weight:700;color:var(--bk);letter-spacing:.02em}
 .bkin .bkx{animation:bkpop .4s cubic-bezier(.3,1.6,.5,1)}@keyframes bkpop{from{transform:scale(.2) rotate(-90deg);opacity:0}}@media (prefers-reduced-motion:reduce){.bkin .bkx{animation:none}.dy{transition:none}}
 html,body{overscroll-behavior-y:contain}#best.best,.rt,details.pad{--hc2:var(--pine);position:relative;margin-left:-16px!important;margin-right:-16px!important;border-radius:0!important;border:0!important;padding-left:22px!important;padding-right:16px!important;background:color-mix(in srgb,var(--hc2) 8%,var(--card))!important}.rt{--hc2:var(--warn)}
-#best.best::before,.rt::before,details.pad::before{content:"";position:absolute;pointer-events:none;left:8px;top:16px;bottom:16px;width:5px;border-radius:5px;background:var(--hc2)}details.pad::before{top:9px;bottom:9px}
+#best.best::before,.rt::before,details.pad::before{content:"";position:absolute;pointer-events:none;left:8px;top:14px;bottom:16px;width:5px;border-radius:5px;background:var(--hc2)}.rt::before{top:19px}details.pad::before{top:12px;bottom:10px;background:color-mix(in srgb,var(--hc2) 40%,transparent)}
 
 section.hx{margin-top:14px!important;margin-bottom:14px}
 #psw{display:grid;grid-template-rows:0fr;opacity:0;margin-top:-14px;transition:grid-template-rows .4s ease,opacity .35s ease,margin-top .4s ease}#psw.on{grid-template-rows:1fr;opacity:1;margin-top:0}#psw>div{overflow:hidden;min-height:0}
@@ -659,7 +659,7 @@ async function pick(){
 $("#pk").onclick=()=>dir?readDir():pick();
 $("#pk2").onclick=pick;
 (async()=>{try{if(window.showDirectoryPicker){dir=await idb("get");if(dir){$("#dn").textContent="Dossier mémorisé : "+dir.name;$("#pk").textContent="Relire le dossier"}}}catch(e){}})();
-const VER="v261214.11";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
+const VER="v261214.12";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
 const setOpen=on=>{$("#set").hidden=!on;document.documentElement.classList.toggle("slock",on);if(on)$("#stc").focus();else $("#stb").focus()};
 $("#stb").onclick=()=>setOpen(true);$("#stc").onclick=()=>setOpen(false);
 document.addEventListener("click",e=>{if(e.target.closest("[data-open-set]")){e.preventDefault();setOpen(true)}});
@@ -703,7 +703,7 @@ function psc(h,busy){let w=$("#psw");if(!w){w=document.createElement("div");w.id
 function pscRes(ch,w,miss){const N=v=>Math.round(v),it=(l,v)=>'<div><small>'+l+'</small><b>'+v+'</b></div>',dl=t=>new Date(t).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
  let h='';if(w&&!miss)h+='<p class="psh">Dernière nuit · '+dl(w.d+"T12:00")+'</p><div class="stl ps3">'+it('Sommeil',w.ss!=null?N(w.ss)+'<small>/100</small>':'–')+it('FC moyenne',w.ahr!=null?N(w.ahr)+'<small> bpm</small>':'–')+it('FC repos',w.rhr!=null?N(w.rhr)+'<small> bpm</small>':'–')+'</div>';
  else h+='<p class="psh">Nuit pas encore reçue de Suunto</p>';
- h+='<p class="psl">Nuit en retard ? Ouvrez l’app Suunto, puis « Download Old Data » dans les '+ICS+'.</p>';
+ if(!w||miss)h+='<p class="psl">Nuit en retard ? Ouvrez l’app Suunto, puis « Download Old Data » dans les '+ICS+'.</p>';
  ch.forEach(a=>{const du=Math.round(a.dur||0),dp=a.type!=="renfo"&&a.type!=="patin"?a.asc:0;h+='<p class="psh">'+chip(a.type).replace('class="chip"','class="chip pch2"')+(TY[a.type]||"Séance")+' · '+dl(a.t)+(a.isNew?'':' · charge mise à jour')+'</p><div class="stl ps3">'+it('Durée',du>=60?Math.floor(du/60)+' h '+String(du%60).padStart(2,"0"):du+' min')+it('TSS',LV(a)!=null?N(LV(a)):'–')+it('D+',dp>0?N(dp)+' m':'–')+'</div>'});
  return h}
 async function pullRefresh(){if(!IV.k){psc('<p>Aucune clé intervals.icu enregistrée : saisissez-la dans Paramètres.</p>')}else if(!navigator.onLine){psc('<p>Pas de connexion internet.</p>')}else{psc('<p>Lecture des séances et de la nuit…</p>',1);const bef=new Map(acts.map(a=>[a.t+"|"+a.type,LV(a)]));const ok=await $("#ivs").onclick();if(ok&&window.wellRetry)await wellRetry(true);
