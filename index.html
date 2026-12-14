@@ -85,7 +85,7 @@ html,body{overscroll-behavior-y:contain}
 details.pad{margin:8px 0 2px!important;padding:6px 12px!important;border:0!important;border-radius:12px!important;background:color-mix(in srgb,var(--pine) 8%,var(--card))!important}
 section.res{padding:10px 14px;margin-top:10px}section.res details.fold>summary{padding:2px 0}section.res details.fold>summary h2{font-size:20px}
 #best.best,.rt{--hc2:var(--pine);position:relative;margin-left:-16px!important;margin-right:-16px!important;border-radius:0!important;border:0!important;padding-left:22px!important;padding-right:16px!important;background:color-mix(in srgb,var(--hc2) 8%,var(--card))!important}.rt{--hc2:var(--warn)}
-.bk2::before,.rt::before{content:"";position:absolute;pointer-events:none;left:8px;top:14px;bottom:16px;width:5px;border-radius:5px;background:var(--hc2)}.rt::before{top:19px}
+.bk2::before,.rt::before{content:"";position:absolute;pointer-events:none;left:8px;top:14px;bottom:16px;width:5px;border-radius:5px;background:var(--hc2)}.rt::before{top:12px;bottom:9px}.rt{padding-top:5px!important;padding-bottom:5px!important}.rt p{margin:2px 0!important}.rt .rv{line-height:1.05}
 #best.best{background:none!important;padding:0!important}.bk2{position:relative;padding:10px 16px 12px 22px;background:var(--bg)}.bk2.rsd{background:color-mix(in srgb,var(--hc2) 9%,var(--card))}.bk2+.bk2{margin-top:0}.rsd{padding-top:6px!important;padding-bottom:6px!important}.rsd .rst{line-height:1.1!important}
 .rsd .rst{display:block;font:700 26px "Barlow Condensed",sans-serif!important;color:var(--rest)!important}.rsd .why{margin:2px 0 0}.rsd::before{top:10px!important;bottom:9px!important}
 
@@ -566,7 +566,7 @@ function chart(){
  let K={};
  const near=(c,px)=>{let d=null,bx=px;dots.forEach(a=>{const x=Math.abs(K.X(a.t)-K.X(c));if(x<bx){bx=x;d=a}});return d};
  const draw=()=>{
-  const fs=$("#echs").classList.contains("efs"),Hh=fs?250:210,W=fs?(()=>{const sc=$("#echs"),cw=Math.max(300,$("#egr").clientWidth),ah=Math.max(140,sc.clientHeight-sc.querySelector(".esh").offsetHeight-190);return Math.max(500,Math.round(Hh*cw/ah))})():360,l=28,r=2,tp=12,b=22,s=EV.s,T0=EV.c-s/2,T1=EV.c+s/2,pw=W-l-r,X=t=>l+(t-T0)/s*pw,Y=v=>tp+(1-(Math.max(mn,Math.min(v,mx))-mn)/(mx-mn))*(Hh-tp-b),P2=(t,v)=>X(t).toFixed(1)+","+Y(v).toFixed(1);
+  const fs=$("#echs").classList.contains("efs"),Hh=fs?250:210,W=fs?(()=>{const sc=$("#echs"),cw=Math.max(300,$("#egr").clientWidth),ah=Math.max(140,sc.clientHeight-sc.querySelector(".esh").offsetHeight-190);return Math.max(500,Math.round(Hh*cw/ah))})():360,l=20,r=2,tp=12,b=22,s=EV.s,T0=EV.c-s/2,T1=EV.c+s/2,pw=W-l-r,X=t=>l+(t-T0)/s*pw,Y=v=>tp+(1-(Math.max(mn,Math.min(v,mx))-mn)/(mx-mn))*(Hh-tp-b),P2=(t,v)=>X(t).toFixed(1)+","+Y(v).toFixed(1);
   K={W,l,r,pw,X};
   let i0=pts.findIndex(t=>t>=T0),i1=pts.findIndex(t=>t>T1);i0=Math.max(0,(i0<0?pts.length:i0)-1);i1=i1<0?pts.length-1:i1;
   const ix=[];for(let i=i0;i<=i1;i++)ix.push(i);
@@ -575,7 +575,7 @@ function chart(){
   const band=(lo,hi,st)=>segs().map(q=>'<path d="M'+q.map(i=>P2(pts[i],C[i]*hi)).join("L")+"L"+q.slice().reverse().map(i=>P2(pts[i],C[i]*lo)).join("L")+'Z" style="'+st+'"/>').join("");
   const line=f=>{const j=ix.filter(i=>f(pts[i]));if(j.length<2)return"";let o="M"+P2(pts[j[0]],A[j[0]]);for(let q=0;q<j.length-1;q++){const i=j[q],k=j[q+1],h=(pts[k]-pts[i])/3;o+="C"+P2(pts[i]+h,A[i]+MS[i]*h)+" "+P2(pts[k]-h,A[k]-MS[k]*h)+" "+P2(pts[k],A[k])}return o};
   let o='<svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Charge d’entraînement récente"><defs><clipPath id="ecp0"><rect x="'+l+'" y="0" width="'+pw+'" height="'+Hh+'"/></clipPath></defs>';
-  const st=Math.max(10,Math.ceil((mx-mn)/3/10)*10);for(let v=Math.ceil(mn/st)*st;v<mx;v+=st)o+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" style="stroke:var(--line)"/><text x="'+(l-4)+'" y="'+(Y(v)+3).toFixed(1)+'" text-anchor="end" style="fill:var(--mut)">'+v+'</text>';
+  const st=Math.max(10,Math.ceil((mx-mn)/3/10)*10);for(let v=Math.ceil(mn/st)*st;v<mx;v+=st)o+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" style="stroke:var(--line)"/><text x="'+(l-2)+'" y="'+(Y(v)+3).toFixed(1)+'" text-anchor="end" style="fill:var(--mut);font-size:9px">'+v+'</text>';
   o+='<g clip-path="url(#ecp0)">'+band(.8,1.3,"fill:var(--prog);opacity:.3")+band(1.3,1.5,"fill:var(--vig);opacity:.55")+band(1.5,99,"fill:var(--risk);opacity:.42");
   const sd=s<=9*D?1:s<=18*D?2:s<=45*D?7:14,dd=new Date(T0);dd.setHours(0,0,0,0);if(sd>=7)dd.setDate(dd.getDate()-((dd.getDay()+6)%7));
   for(let t=dd.getTime();t<=T1;t+=sd*D){const d=new Date(t);if(t<T0)continue;o+='<line x1="'+X(t).toFixed(1)+'" x2="'+X(t).toFixed(1)+'" y1="'+(Hh-b)+'" y2="'+(Hh-b+3)+'" style="stroke:var(--mut)"/><text x="'+X(t).toFixed(1)+'" y="'+(Hh-6)+'" text-anchor="middle" style="fill:var(--mut)">'+d.getDate()+'/'+(d.getMonth()+1)+'</text>'}
@@ -665,7 +665,7 @@ async function pick(){
 $("#pk").onclick=()=>dir?readDir():pick();
 $("#pk2").onclick=pick;
 (async()=>{try{if(window.showDirectoryPicker){dir=await idb("get");if(dir){$("#dn").textContent="Dossier mémorisé : "+dir.name;$("#pk").textContent="Relire le dossier"}}}catch(e){}})();
-const VER="v261214.14";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
+const VER="v261214.15";document.querySelectorAll(".ver").forEach(e=>e.textContent=VER);
 const setOpen=on=>{$("#set").hidden=!on;document.documentElement.classList.toggle("slock",on);if(on)$("#stc").focus();else $("#stb").focus()};
 $("#stb").onclick=()=>setOpen(true);$("#stc").onclick=()=>setOpen(false);
 document.addEventListener("click",e=>{if(e.target.closest("[data-open-set]")){e.preventDefault();setOpen(true)}});
